@@ -57,11 +57,26 @@ test("équipe pilote : un Owner crée un Employé scanner qui se connecte et cr�
     });
     await employeePage.goto("/s");
     await expect(employeePage.getByText("Aucune caméra disponible")).toBeVisible();
-    await employeePage.getByPlaceholder("Code court ou email").fill(shortCode);
-    await employeePage.getByRole("button", { name: "Chercher" }).click();
-    await expect(employeePage.getByText("0 / 10 tampons")).toBeVisible();
-    await employeePage.getByRole("button", { name: "+1 tampon" }).click();
-    await expect(employeePage.getByText("+1 validé")).toBeVisible();
+    async function lookup(balance: number) {
+      await employeePage.getByPlaceholder("Code court ou email").fill(shortCode);
+      await employeePage.getByRole("button", { name: "Chercher" }).click();
+      await expect(employeePage.getByText(`${balance} / 10 tampons`)).toBeVisible({ timeout: 15_000 });
+    }
+    await lookup(0);
+    // Observer la confirmation dès son apparition avant le retour automatique au scanner.
+    const confirmation = employeePage.waitForFunction(() => {
+      const title = document.querySelector('[data-tone="success"] strong');
+      return title?.textContent === "+1 validé" && title.checkVisibility();
+    }, undefined, { timeout: 15_000 });
+    await Promise.all([
+      confirmation,
+      employeePage.getByRole("button", { name: "+1 tampon" }).click(),
+    ]);
+
+    // Une nouvelle page exclut le solde en mémoire du composant.
+    await employeePage.reload();
+    await expect(employeePage.getByText("Aucune caméra disponible")).toBeVisible();
+    await lookup(1);
 
     await employeePage.goto("/s/stats");
     await expect(employeePage.getByRole("heading", { name: "Latence scanner" })).toBeVisible();
