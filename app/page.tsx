@@ -62,13 +62,13 @@ export default async function Home() {
             </div>
           </div>
           <div className="card hero-showcase">
-            <span className="eyebrow">Objectif terrain</span>
-            <h2 style={{marginTop:16}}>Moins de 3 secondes</h2>
-            <p className="muted">Caméra déjà ouverte, fiche client immédiate, un bouton principal. Pas de tunnel administratif pendant qu’une file de douze personnes juge silencieusement le serveur.</p>
+            <span className="eyebrow">En caisse</span>
+            <h2 style={{marginTop:16}}>Du scan au tampon</h2>
+            <p className="muted">Scannez la carte du client, vérifiez son solde et ajoutez un tampon. La confirmation apparaît à l’écran.</p>
             <div className="grid grid-3" style={{marginTop:24}}>
               <div className="metric"><strong>1</strong><span>scan</span></div>
               <div className="metric"><strong>1</strong><span>action</span></div>
-              <div className="metric"><strong>&lt;3s</strong><span>cible</span></div>
+              <div className="metric"><strong>1</strong><span>confirmation</span></div>
             </div>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default async function Home() {
             <h2 id="fidelite-title">Tampons ou points, à votre image</h2>
             <ul className="landing-list">
               <li><strong>Tampons par passage</strong> ou <strong>points</strong> par achat ou par euro dépensé.</li>
-              <li>Seuil, récompense, nom de l’unité (« café », « baguette »), couleur et logo réglés en quelques minutes.</li>
+              <li>Seuil, récompense, nom de l’unité (« café », « baguette »), couleur et logo personnalisables.</li>
               <li>Protection contre le double crédit : double clic, double lecture caméra, délai entre deux crédits.</li>
               <li>Historique de chaque carte, statistiques de fréquentation et clients à relancer dans le tableau de bord.</li>
               <li>Rôles propriétaire, manager et employé, chaque action sensible tracée.</li>
@@ -151,7 +151,7 @@ export default async function Home() {
       <section className="landing-section landing-cta" aria-labelledby="cta-title">
         <div className="shell">
           <h2 id="cta-title">Prêt pour le prochain rush ?</h2>
-          <p className="muted">Créez votre commerce, réglez votre programme et imprimez votre affiche en moins de dix minutes.</p>
+          <p className="muted">Créez votre commerce, réglez votre programme et imprimez votre affiche pour la caisse.</p>
           <Link className="btn btn-accent" href="/signup">Essayer gratuitement {BILLING_TRIAL_DAYS} jours</Link>
         </div>
       </section>

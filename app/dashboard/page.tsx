@@ -85,6 +85,19 @@ export default async function DashboardPage() {
       <div className="grid grid-3" style={{marginTop:6}}>
         {checklist.map((item) => <Link key={item.label} href={item.href} style={{color: item.done ? "var(--success)" : "var(--text)"}}>{item.done ? "✓" : "○"} {item.label}</Link>)}
       </div>
+      <details style={{marginTop:16}}>
+        <summary style={{cursor:"pointer", fontWeight:700}}>Guide de mise en route en caisse</summary>
+        <ol style={{paddingLeft:20, lineHeight:1.7}}>
+          <li><Link href="/dashboard/settings">Vérifie ton commerce</Link>. Ajoute ton logo et choisis les couleurs de ta carte.</li>
+          <li><Link href="/dashboard/program">Règle ton programme</Link>. Par exemple, choisis les tampons, un seuil de 10 et un café offert. Vérifie la récompense avant de diffuser le QR.</li>
+          <li><Link href="/dashboard/employees">Crée un accès par employé</Link>. Garde ton mot de passe propriétaire pour toi.</li>
+          <li>Sur le téléphone de caisse, connecte-toi et ouvre le <Link href="/s">scanner</Link>. Autorise la caméra. Pour retrouver le scanner sur ton écran d’accueil, utilise le menu de partage sur iPhone ou le menu du navigateur sur Android.</li>
+          <li><Link href="/dashboard/poster">Imprime ton affiche</Link>. Scanne le QR avec un autre téléphone et inscris-toi avec ton adresse de test. Le QR de l’affiche sert à créer la carte. Celui de la carte sert à la créditer.</li>
+          <li>Scanne la carte en caisse ou saisis son code court si la caméra est indisponible. Ajoute un tampon et vérifie le nouveau solde dans les <Link href="/dashboard/transactions">transactions</Link>. Ce test compte comme un vrai passage.</li>
+          <li>Au seuil prévu, remets la récompense, sélectionne « Utiliser la récompense » et confirme une seule fois. En cas de doute, vérifie les transactions avant de recommencer.</li>
+        </ol>
+        <p>Besoin d’aide pour la configuration ou le premier essai en caisse ? <a href="mailto:contact@retiko.fr?subject=Accompagnement%20Retiko">Demande les modalités et le tarif de l’accompagnement facultatif</a>.</p>
+      </details>
       {!testDone && <div className="notice" style={{marginTop:16}}>
         <strong style={{display:"block", marginBottom:8}}>Comment faire mon premier test ?</strong>
         <ol style={{margin:0, paddingLeft:20, lineHeight:1.7}}>
